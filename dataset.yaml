@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────────────────────
+#  Construction Site Safety — Dataset Configuration
+#  Used by YOLOv11 for training and validation
+# ─────────────────────────────────────────────────────────────
+
+path: ./data          # root dataset directory (relative to where you run scripts)
+train: images/train
+val:   images/val
+test:  images/test
+
+# Number of classes
+nc: 8
+
+# Class names (order matters — must match your label files)
+names:
+  0: hardhat
+  1: NO-hardhat
+  2: vest
+  3: NO-vest
+  4: person
+  5: machinery
+  6: vehicle
+  7: safety-cone

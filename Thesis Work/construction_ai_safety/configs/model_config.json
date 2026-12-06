@@ -1,0 +1,90 @@
+{
+    "project": "AI Construction Site Safety System",
+    "version": "1.0.0",
+    "architecture": "MobileNetV2 Transfer Learning",
+
+    "image_settings": {
+        "height": 224,
+        "width": 224,
+        "channels": 3,
+        "color_mode": "rgb"
+    },
+
+    "training": {
+        "phase1": {
+            "description": "Train classification head only (base frozen)",
+            "epochs": 30,
+            "learning_rate": 0.001,
+            "optimizer": "Adam"
+        },
+        "phase2": {
+            "description": "Fine-tune top layers of MobileNetV2",
+            "epochs": 15,
+            "learning_rate": 0.0001,
+            "unfreeze_from_layer": 100,
+            "optimizer": "Adam"
+        },
+        "batch_size": 32,
+        "early_stopping_patience": 5,
+        "dropout_rate": 0.3
+    },
+
+    "models": {
+        "hardhat": {
+            "task": "Hard Hat PPE Detection",
+            "type": "binary_classification",
+            "classes": ["hardhat", "no_hardhat"],
+            "positive_class": "no_hardhat",
+            "severity_if_positive": "HIGH"
+        },
+        "vest": {
+            "task": "Safety Vest PPE Detection",
+            "type": "binary_classification",
+            "classes": ["vest", "no_vest"],
+            "positive_class": "no_vest",
+            "severity_if_positive": "HIGH"
+        },
+        "fall_risk": {
+            "task": "Fall Risk Detection",
+            "type": "binary_classification",
+            "classes": ["safe", "fall_risk"],
+            "positive_class": "fall_risk",
+            "severity_if_positive": "CRITICAL"
+        },
+        "machinery": {
+            "task": "Construction Machinery Detection",
+            "type": "binary_classification",
+            "classes": ["no_machinery", "machinery"],
+            "positive_class": "machinery",
+            "severity_if_positive": "MEDIUM"
+        }
+    },
+
+    "drone": {
+        "stream_protocols": ["RTSP", "UDP"],
+        "default_rtsp_port": 8554,
+        "zone_check_interval_frames": 3,
+        "ppe_check_interval_frames": 10,
+        "person_detector": "HOG+SVM",
+        "features": [
+            "Bird's-eye zone monitoring (restricted area intrusion)",
+            "Aerial PPE compliance (hard hat from above)"
+        ]
+    },
+
+    "detection_thresholds": {
+        "confidence_minimum": 0.6,
+        "alert_threshold": 0.85,
+        "frame_skip": 5
+    },
+
+    "augmentation": {
+        "rotation_range": 20,
+        "width_shift_range": 0.2,
+        "height_shift_range": 0.2,
+        "shear_range": 0.15,
+        "zoom_range": 0.2,
+        "horizontal_flip": true,
+        "brightness_range": [0.8, 1.2]
+    }
+}

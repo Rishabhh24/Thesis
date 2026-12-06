@@ -1,0 +1,33 @@
+# ============================================================
+# AI Construction Safety - Requirements
+# ============================================================
+
+# YOLOv8 (PRIMARY detection engine)
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# MobileNetV2 Transfer Learning (BACKUP engine)
+tensorflow>=2.12.0
+
+# Computer Vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Data & Scientific Computing
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# PDF Report Generation
+reportlab>=4.0.0
+
+# Web Dashboard
+flask>=3.0.0
+
+# Utilities
+tqdm>=4.65.0
+colorama>=0.4.6
+pyyaml>=6.0.1
